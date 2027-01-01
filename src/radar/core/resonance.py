@@ -61,12 +61,30 @@ def build_clusters(items: list[Item], growth: list[RepoGrowth]) -> tuple[list[Cl
 
 
 def keyword_topics(unmatched: list[Item], top_n: int = 5) -> list[TopicBucket]:
-    """中文社区无仓库关联条目的关键词共现，作为「趋势背景」而非增长结论。"""
+    """中文社区无仓库关联条目按关键词分组，全量覆盖且每条只出现一次。"""
     counter: Counter[str] = Counter()
-    buckets: dict[str, list[Item]] = defaultdict(list)
-    for it in unmatched:
+    words_by_item: dict[int, set[str]] = {}
+    for idx, it in enumerate(unmatched):
         words = {w.lower() for w in WORD_RE.findall(it.title) if w.lower() not in STOPWORDS}
+        words_by_item[idx] = words
         for w in words:
             counter[w] += 1
-            buckets[w].append(it)
-    return [TopicBucket(keyword=k, count=c, items=buckets[k][:3]) for k, c in counter.most_common(top_n) if c >= 2]
+    top_keywords = [k for k, c in counter.most_common(top_n) if c >= 2]
+    grouped: dict[str, list[Item]] = {k: [] for k in top_keywords}
+    grouped["其他话题"] = []
+    for idx, it in enumerate(unmatched):
+        bucket = next((k for k in top_keywords if k in words_by_item[idx]), "其他话题")
+        grouped[bucket].append(it)
+    # 分配后不足 2 条的关键词并入「其他话题」，避免零碎小标题
+    other: list[Item] = list(grouped["其他话题"])
+    result: list[TopicBucket] = []
+    for k, v in grouped.items():
+        if k == "其他话题":
+            continue
+        if len(v) < 2:
+            other.extend(v)
+        else:
+            result.append(TopicBucket(keyword=k, count=len(v), items=v))
+    if other:
+        result.append(TopicBucket(keyword="其他话题", count=len(other), items=other))
+    return result

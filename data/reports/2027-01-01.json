@@ -1,5 +1,5 @@
 {
-  "run_at": "2027-01-01T10:47:56.588053+00:00",
+  "run_at": "2027-01-01T11:22:55.914434+00:00",
   "days": 30,
   "top_n": 10,
   "health": [
@@ -9,7 +9,7 @@
       "items": 109,
       "endpoint": "search/repositories",
       "error": "",
-      "elapsed_s": 4.39
+      "elapsed_s": 4.12
     },
     {
       "source": "github",
@@ -17,7 +17,7 @@
       "items": 10,
       "endpoint": "repos/{owner}/{repo}",
       "error": "",
-      "elapsed_s": 5.99
+      "elapsed_s": 6.54
     },
     {
       "source": "hackernews",
@@ -25,7 +25,7 @@
       "items": 100,
       "endpoint": "search_by_date",
       "error": "",
-      "elapsed_s": 2.08
+      "elapsed_s": 2.27
     },
     {
       "source": "v2ex",
@@ -33,7 +33,7 @@
       "items": 100,
       "endpoint": "https://global.v2ex.co/feed/tab/tech.xml,https://global.v2ex.co/feed/tab/creative.xml",
       "error": "",
-      "elapsed_s": 2.18
+      "elapsed_s": 1.85
     },
     {
       "source": "juejin",
@@ -41,7 +41,7 @@
       "items": 50,
       "endpoint": "https://api.juejin.cn/content_api/v1/content/article_rank",
       "error": "",
-      "elapsed_s": 0.48
+      "elapsed_s": 0.52
     }
   ],
   "resonance": [
@@ -56,8 +56,8 @@
       "score": 0.5666,
       "growth_percentile": 58.3,
       "community_percentile": 91.7,
-      "delta_30d": 4268,
-      "stars_total": 140922,
+      "delta_30d": 4270,
+      "stars_total": 140923,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/openai/codex/issues/71902"
@@ -75,8 +75,8 @@
       "score": 0.5105,
       "growth_percentile": 54.2,
       "community_percentile": 75.0,
-      "delta_30d": 4031,
-      "stars_total": 22705,
+      "delta_30d": 4042,
+      "stars_total": 22715,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints"
@@ -94,8 +94,8 @@
       "score": 0.4855,
       "growth_percentile": 29.2,
       "community_percentile": 100.0,
-      "delta_30d": 556,
-      "stars_total": 556,
+      "delta_30d": 557,
+      "stars_total": 557,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
@@ -113,8 +113,8 @@
       "score": 0.4396,
       "growth_percentile": 25.0,
       "community_percentile": 87.5,
-      "delta_30d": 109,
-      "stars_total": 109,
+      "delta_30d": 112,
+      "stars_total": 112,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/exoharness/firecracker-macos"
@@ -208,8 +208,8 @@
       "score": 0.2365,
       "growth_percentile": 4.2,
       "community_percentile": 35.4,
-      "delta_30d": 1,
-      "stars_total": 1,
+      "delta_30d": 2,
+      "stars_total": 2,
       "anomaly_flags": [],
       "evidence": [
         "https://www.v2ex.com/t/1269237"
@@ -247,8 +247,8 @@
       "score": 0.4385,
       "growth_percentile": 100.0,
       "community_percentile": 35.4,
-      "delta_30d": 32851,
-      "stars_total": 518752,
+      "delta_30d": 32881,
+      "stars_total": 518780,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/morluto/rea"
@@ -265,8 +265,8 @@
       "score": 0.4238,
       "growth_percentile": 95.8,
       "community_percentile": 35.4,
-      "delta_30d": 26948,
-      "stars_total": 364014,
+      "delta_30d": 26986,
+      "stars_total": 364050,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/mattpocock/skills"
@@ -283,8 +283,8 @@
       "score": 0.4094,
       "growth_percentile": 91.7,
       "community_percentile": 35.4,
-      "delta_30d": 18579,
-      "stars_total": 332865,
+      "delta_30d": 18588,
+      "stars_total": 332871,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/affaan-m/ECC"
@@ -301,8 +301,8 @@
       "score": 0.3947,
       "growth_percentile": 87.5,
       "community_percentile": 35.4,
-      "delta_30d": 16159,
-      "stars_total": 346721,
+      "delta_30d": 16170,
+      "stars_total": 346732,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/obra/superpowers"
@@ -319,8 +319,8 @@
       "score": 0.38,
       "growth_percentile": 83.3,
       "community_percentile": 35.4,
-      "delta_30d": 14378,
-      "stars_total": 303552,
+      "delta_30d": 14387,
+      "stars_total": 303561,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/deepseek-ai/deepseek-harness"
@@ -337,8 +337,8 @@
       "score": 0.3657,
       "growth_percentile": 79.2,
       "community_percentile": 35.4,
-      "delta_30d": 11996,
-      "stars_total": 278653,
+      "delta_30d": 12001,
+      "stars_total": 278658,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/NousResearch/hermes-agent"
@@ -355,8 +355,8 @@
       "score": 0.351,
       "growth_percentile": 75.0,
       "community_percentile": 35.4,
-      "delta_30d": 9859,
-      "stars_total": 352076,
+      "delta_30d": 9871,
+      "stars_total": 352089,
       "anomaly_flags": [
         "合集类仓库"
       ],
@@ -375,8 +375,8 @@
       "score": 0.3363,
       "growth_percentile": 70.8,
       "community_percentile": 35.4,
-      "delta_30d": 6947,
-      "stars_total": 343989,
+      "delta_30d": 6954,
+      "stars_total": 343996,
       "anomaly_flags": [
         "合集类仓库"
       ],
@@ -395,8 +395,8 @@
       "score": 0.3219,
       "growth_percentile": 66.7,
       "community_percentile": 35.4,
-      "delta_30d": 6754,
-      "stars_total": 572733,
+      "delta_30d": 6761,
+      "stars_total": 572738,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/codecrafters-io/build-your-own-x"
@@ -413,8 +413,8 @@
       "score": 0.3073,
       "growth_percentile": 62.5,
       "community_percentile": 35.4,
-      "delta_30d": 5861,
-      "stars_total": 507708,
+      "delta_30d": 5864,
+      "stars_total": 507710,
       "anomaly_flags": [],
       "evidence": [
         "https://github.com/public-apis/public-apis"
@@ -430,7 +430,104 @@
       "evidence": [
         "https://www.v2ex.com/t/1269288",
         "https://www.v2ex.com/t/1269220",
-        "https://www.v2ex.com/t/1269218"
+        "https://www.v2ex.com/t/1269218",
+        "https://www.v2ex.com/t/1269183",
+        "https://www.v2ex.com/t/1269135",
+        "https://www.v2ex.com/t/1268945",
+        "https://www.v2ex.com/t/1269113",
+        "https://www.v2ex.com/t/1269000",
+        "https://www.v2ex.com/t/1269225",
+        "https://www.v2ex.com/t/1268814",
+        "https://www.v2ex.com/t/1268737",
+        "https://juejin.cn/post/7724614148994957363",
+        "https://juejin.cn/post/7725054417531863081",
+        "https://juejin.cn/post/7724761567767052351"
+      ],
+      "items": [
+        {
+          "title": "求购 Claude 成品号，pro 套餐",
+          "url": "https://www.v2ex.com/t/1269288",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "几个月前争议的 Claude 退款到账了",
+          "url": "https://www.v2ex.com/t/1269220",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "继上周的 skill-trigger 之后，又写了个默认只读的本地面板 agent-xray，用来看清 Claude Code / Codex / Cursor 到底是谁在吃开局上下文",
+          "url": "https://www.v2ex.com/t/1269218",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "关于 ChatGPT 和 Claude 的非预期数据收集问题，在 Hacker News 引起了很多讨论",
+          "url": "https://www.v2ex.com/t/1269183",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "有必要 claude 吗？",
+          "url": "https://www.v2ex.com/t/1269135",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "收了几天 claude 解封号了，揭秘下收这个是做什么",
+          "url": "https://www.v2ex.com/t/1268945",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "现在最完美的使用 Claude 方式是不是合法区支付卡+合法区远程使用？",
+          "url": "https://www.v2ex.com/t/1269113",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "已经稳定 2 个月的 Claude max 换实体银行卡支付是否会触发封号？",
+          "url": "https://www.v2ex.com/t/1269000",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "折腾了个给 Claude Code / Cursor 用的 3D 游戏资产 MCP（6 道引擎质检、自动绑骨动作和可破坏碎裂，失败 0 扣费）",
+          "url": "https://www.v2ex.com/t/1269225",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "给 Claude Code 和 Codex 做了个竞技场，让它们写代码指挥机甲互殴",
+          "url": "https://www.v2ex.com/t/1268814",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Claude Opus 5.6 重构 Mac 应用 按 app 转发流量 开放全套源码，支持无痕 送 10 个 减 100 % 优惠码",
+          "url": "https://www.v2ex.com/t/1268737",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Claude 之父教你用 Claude",
+          "url": "https://juejin.cn/post/7724614148994957363",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "GLM‑5.3‑Flash 白嫖500万免费额度！智谱 API 接入 Claude Code + CC Switch配置教程",
+          "url": "https://juejin.cn/post/7725054417531863081",
+          "source": "juejin",
+          "interaction": 1
+        },
+        {
+          "title": "CLAUDE.md 和 AGENTS.md 同时存在，Claude Code 先读谁？",
+          "url": "https://juejin.cn/post/7724761567767052351",
+          "source": "juejin",
+          "interaction": 2
+        }
       ]
     },
     {
@@ -439,34 +536,898 @@
       "evidence": [
         "https://www.v2ex.com/t/1268971",
         "https://www.v2ex.com/t/1269289",
-        "https://www.v2ex.com/t/1269267"
+        "https://www.v2ex.com/t/1269267",
+        "https://www.v2ex.com/t/1269274",
+        "https://www.v2ex.com/t/1269171",
+        "https://juejin.cn/post/7724586589321773099",
+        "https://juejin.cn/post/7724645915449393167",
+        "https://juejin.cn/post/7724577847118020646",
+        "https://juejin.cn/post/7724563965518807040",
+        "https://juejin.cn/post/7724985308610248730",
+        "https://juejin.cn/post/7724985518816854051"
+      ],
+      "items": [
+        {
+          "title": "在 Agent 时代，重新思考人月神话的极限",
+          "url": "https://www.v2ex.com/t/1268971",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "开源项目：了然，全栈部署在 Cloudflare Serverless 的 又一个 Agent + 看板 + To-Do App, Web, iOS, Android 多端支持",
+          "url": "https://www.v2ex.com/t/1269289",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "别再混用 MCP、Agent Skills、AGENTS.md 和 ACP 了：我们在开源底座 a13n 上划清四层边界的实践",
+          "url": "https://www.v2ex.com/t/1269267",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "文枢 DocCraft 让你和 agent 阅读文档都很爽",
+          "url": "https://www.v2ex.com/t/1269274",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "长程 Agent 的性能设计：我们在 Agent Foundation (a13n) 上排查的 6 个运行时瓶颈",
+          "url": "https://www.v2ex.com/t/1269171",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "25 个官方 MCP 还没开口就烧 31 万 Token，乱截断反而贵 13.27%：Coding Agent 上下文与 KV 缓存避坑实测",
+          "url": "https://juejin.cn/post/7724586589321773099",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "C 盘一夜少了 34 GB、抓包里翻出自家源码：AI Agent 的\"远程操控\"和代码上传，其实是三条不同的链路",
+          "url": "https://juejin.cn/post/7724645915449393167",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "下一代存算分离 Agent Sandbox Infra：从空转账单到两把尺子",
+          "url": "https://juejin.cn/post/7724577847118020646",
+          "source": "juejin",
+          "interaction": 6
+        },
+        {
+          "title": "用 AI 编码Agent发现 Compose 性能陷阱",
+          "url": "https://juejin.cn/post/7724563965518807040",
+          "source": "juejin",
+          "interaction": 7
+        },
+        {
+          "title": "验收全绿，页面空白：给 AI Agent 加提醒为什么没用",
+          "url": "https://juejin.cn/post/7724985308610248730",
+          "source": "juejin",
+          "interaction": 6
+        },
+        {
+          "title": "Agent 点错按钮，多半不是模型看不清",
+          "url": "https://juejin.cn/post/7724985518816854051",
+          "source": "juejin",
+          "interaction": 5
+        }
       ]
     },
     {
       "keyword": "mac",
-      "count": 6,
+      "count": 5,
       "evidence": [
         "https://www.v2ex.com/t/1269266",
         "https://www.v2ex.com/t/1269243",
-        "https://www.v2ex.com/t/1269236"
-      ]
-    },
-    {
-      "keyword": "code",
-      "count": 6,
-      "evidence": [
-        "https://www.v2ex.com/t/1269218",
-        "https://www.v2ex.com/t/1269225",
-        "https://www.v2ex.com/t/1268814"
+        "https://www.v2ex.com/t/1269236",
+        "https://www.v2ex.com/t/1269268",
+        "https://www.v2ex.com/t/1268781"
+      ],
+      "items": [
+        {
+          "title": "idroid 跑 macos，当 mac mini 平替用怎么样？",
+          "url": "https://www.v2ex.com/t/1269266",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "我做了个 Mac 截图工具 MaxCap，内置画板，还能截几秒前的画面",
+          "url": "https://www.v2ex.com/t/1269243",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "给上个月做的 Mac 本地版本工具做了次大改（v0.7.0）：1 个文件夹装下每一版，附里程碑墙与多副本同步",
+          "url": "https://www.v2ex.com/t/1269236",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "写了一个 Mac / iPhone 代理应用 Tunix：Rust 内核，内置 Tailscale 和抓包调试，招募内测",
+          "url": "https://www.v2ex.com/t/1269268",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "[送终身 License] 支持语音输入和实时字幕的 Mac 翻译工作台，主要不想用沉浸式翻译了",
+          "url": "https://www.v2ex.com/t/1268781",
+          "source": "v2ex",
+          "interaction": 0
+        }
       ]
     },
     {
       "keyword": "pro",
-      "count": 5,
+      "count": 4,
       "evidence": [
-        "https://www.v2ex.com/t/1269288",
         "https://www.v2ex.com/t/1269061",
-        "https://www.v2ex.com/t/1269180"
+        "https://www.v2ex.com/t/1269180",
+        "https://www.v2ex.com/t/1269043",
+        "https://www.v2ex.com/t/1269261"
+      ],
+      "items": [
+        {
+          "title": "2027 年大家都准备订阅哪个 AI 套餐？先说我自己，比较穷，只能在 20 美元的档位里选。目前用 ChatGPT Plus，2027 年准备换成 Google AI Pro。",
+          "url": "https://www.v2ex.com/t/1269061",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "求一个大佬帮忙开一下 OPENAI PRO，用礼品卡的余额，有偿",
+          "url": "https://www.v2ex.com/t/1269180",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "带\"玻区$200 ChatGPT Pro 订阅\" + \"英区 1 免费 Team Business 订阅\" 的 Google 老号",
+          "url": "https://www.v2ex.com/t/1269043",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "[元旦限免 48h] 自己用 iOS 26 原生 AlarmKit + Vision 骨骼检测写的俯卧撑/深蹲闹钟 FitAlarm 2.0，永久 Pro（原价 ¥168）免费领",
+          "url": "https://www.v2ex.com/t/1269261",
+          "source": "v2ex",
+          "interaction": 0
+        }
+      ]
+    },
+    {
+      "keyword": "其他话题",
+      "count": 104,
+      "evidence": [
+        "https://www.v2ex.com/t/1269213",
+        "https://www.v2ex.com/t/1269296",
+        "https://www.v2ex.com/t/1269279",
+        "https://www.v2ex.com/t/1269272",
+        "https://www.v2ex.com/t/1269278",
+        "https://www.v2ex.com/t/1269230",
+        "https://www.v2ex.com/t/1269281",
+        "https://www.v2ex.com/t/1269301",
+        "https://www.v2ex.com/t/1269232",
+        "https://www.v2ex.com/t/1269197",
+        "https://www.v2ex.com/t/1269137",
+        "https://www.v2ex.com/t/1268925",
+        "https://www.v2ex.com/t/1268949",
+        "https://www.v2ex.com/t/1269136",
+        "https://www.v2ex.com/t/1269115",
+        "https://www.v2ex.com/t/1269036",
+        "https://www.v2ex.com/t/1268544",
+        "https://www.v2ex.com/t/1269129",
+        "https://www.v2ex.com/t/1268999",
+        "https://www.v2ex.com/t/1268691",
+        "https://www.v2ex.com/t/1268683",
+        "https://www.v2ex.com/t/1269023",
+        "https://www.v2ex.com/t/1269032",
+        "https://www.v2ex.com/t/1269110",
+        "https://www.v2ex.com/t/1269022",
+        "https://www.v2ex.com/t/1268975",
+        "https://www.v2ex.com/t/1269103",
+        "https://www.v2ex.com/t/1269056",
+        "https://www.v2ex.com/t/1268943",
+        "https://www.v2ex.com/t/1268896",
+        "https://www.v2ex.com/t/1269231",
+        "https://www.v2ex.com/t/1269302",
+        "https://www.v2ex.com/t/1269300",
+        "https://www.v2ex.com/t/1269287",
+        "https://www.v2ex.com/t/1269292",
+        "https://www.v2ex.com/t/1269211",
+        "https://www.v2ex.com/t/1269223",
+        "https://www.v2ex.com/t/1269277",
+        "https://www.v2ex.com/t/1269270",
+        "https://www.v2ex.com/t/1269219",
+        "https://www.v2ex.com/t/1269265",
+        "https://www.v2ex.com/t/1269260",
+        "https://www.v2ex.com/t/1269259",
+        "https://www.v2ex.com/t/1268921",
+        "https://www.v2ex.com/t/1269228",
+        "https://www.v2ex.com/t/1269120",
+        "https://www.v2ex.com/t/1269215",
+        "https://www.v2ex.com/t/1235837",
+        "https://www.v2ex.com/t/1269205",
+        "https://www.v2ex.com/t/1269200",
+        "https://www.v2ex.com/t/1269202",
+        "https://www.v2ex.com/t/1269190",
+        "https://www.v2ex.com/t/1269178",
+        "https://www.v2ex.com/t/1269186",
+        "https://www.v2ex.com/t/1269185",
+        "https://www.v2ex.com/t/1269179",
+        "https://www.v2ex.com/t/1269169",
+        "https://www.v2ex.com/t/1269156",
+        "https://www.v2ex.com/t/1269255",
+        "https://www.v2ex.com/t/1269164",
+        "https://www.v2ex.com/t/1269133",
+        "https://www.v2ex.com/t/1269167",
+        "https://www.v2ex.com/t/1269161",
+        "https://juejin.cn/post/7724631263613108251",
+        "https://juejin.cn/post/7724614148995022899",
+        "https://juejin.cn/post/7724707568652271626",
+        "https://juejin.cn/post/7724673266463588403",
+        "https://juejin.cn/post/7724645915449344015",
+        "https://juejin.cn/post/7724569979962556456",
+        "https://juejin.cn/post/7724970283995906075",
+        "https://juejin.cn/post/7724947265790558246",
+        "https://juejin.cn/post/7725009021103800335",
+        "https://juejin.cn/post/7724853367697031204",
+        "https://juejin.cn/post/7724927875980869651",
+        "https://juejin.cn/post/7725032982894411810",
+        "https://juejin.cn/post/7724997416512880678",
+        "https://juejin.cn/post/7724985308610609178",
+        "https://juejin.cn/post/7725253849703448602",
+        "https://juejin.cn/post/7724853367696818212",
+        "https://juejin.cn/post/7724636605741219850",
+        "https://juejin.cn/post/7724599390733140006",
+        "https://juejin.cn/post/7724594225337794601",
+        "https://juejin.cn/post/7725257941196390436",
+        "https://juejin.cn/post/7725054417531600937",
+        "https://juejin.cn/post/7724975450510049343",
+        "https://juejin.cn/post/7724729358677639202",
+        "https://juejin.cn/post/7725091525496061979",
+        "https://juejin.cn/post/7724947265789837350",
+        "https://juejin.cn/post/7724909124697800742",
+        "https://juejin.cn/post/7724641920483524627",
+        "https://juejin.cn/post/7724927875980148755",
+        "https://juejin.cn/post/7724863238055952410",
+        "https://juejin.cn/post/7724577847117561894",
+        "https://juejin.cn/post/7724563965518757888",
+        "https://juejin.cn/post/7724558571690999858",
+        "https://juejin.cn/post/7725291121828118555",
+        "https://juejin.cn/post/7725323486566531108",
+        "https://juejin.cn/post/7725269968950181942",
+        "https://juejin.cn/post/7725268026102480922",
+        "https://juejin.cn/post/7725054417532141609",
+        "https://juejin.cn/post/7724985518816772131",
+        "https://juejin.cn/post/7724934723701194771",
+        "https://juejin.cn/post/7724909124698783782",
+        "https://juejin.cn/post/7724651946582114367"
+      ],
+      "items": [
+        {
+          "title": "Grok 5 开启测试",
+          "url": "https://www.v2ex.com/t/1269213",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "2027.1.1",
+          "url": "https://www.v2ex.com/t/1269296",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "站里有测试 grok5 的老哥吗，实际写代码到底能不能打？",
+          "url": "https://www.v2ex.com/t/1269279",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "以前赠送的额度用量清零了吗？",
+          "url": "https://www.v2ex.com/t/1269272",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "寻一款安卓指纹浏览器，有推荐的吗？",
+          "url": "https://www.v2ex.com/t/1269278",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "这次重置后额度拉了，掉的飞快",
+          "url": "https://www.v2ex.com/t/1269230",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "一直在 remote Linux console 上开发的同学多么",
+          "url": "https://www.v2ex.com/t/1269281",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "为什么很多模型的思考档位只有 low, high, max 没有 medium",
+          "url": "https://www.v2ex.com/t/1269301",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "全币种 visa 卡不能用了？",
+          "url": "https://www.v2ex.com/t/1269232",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "兄弟们，9 点重置",
+          "url": "https://www.v2ex.com/t/1269197",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "寻找 Azure Openai 的 key 供货商",
+          "url": "https://www.v2ex.com/t/1269137",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做个验证码识别的小接口，AI 不给我干。",
+          "url": "https://www.v2ex.com/t/1268925",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "2026 年马上过去了，可以用 AI 复盘下自己",
+          "url": "https://www.v2ex.com/t/1268949",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "pancake waffo 大陆个人还能申请吗？",
+          "url": "https://www.v2ex.com/t/1269136",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "ChatGPT Plus 免费 1 个月优惠 支付验证过不了 求帮开",
+          "url": "https://www.v2ex.com/t/1269115",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Opus 5.6 默认开什么思考档位？",
+          "url": "https://www.v2ex.com/t/1269036",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "虽然我也痛恨 anthropic，但悲观的觉得，A/的地位可能会越来越稳",
+          "url": "https://www.v2ex.com/t/1268544",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "纯 CSS 的科学计算器",
+          "url": "https://www.v2ex.com/t/1269129",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "在显卡上运行 Linux",
+          "url": "https://www.v2ex.com/t/1268999",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "tx 这草台班子啊",
+          "url": "https://www.v2ex.com/t/1268691",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "平常使用 codex 时，梯子需要开 tun 模式吗？开了 tun 模式问题好多",
+          "url": "https://www.v2ex.com/t/1268683",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "为什么那些用 AI 开发的新型开源项目前期的时候 bug 满天飞",
+          "url": "https://www.v2ex.com/t/1269023",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Tibo 宣布要再来一次重置",
+          "url": "https://www.v2ex.com/t/1269032",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "给静态站加 Service Worker 到底是优化还是给自己埋雷？",
+          "url": "https://www.v2ex.com/t/1269110",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "中午了，还没重置，还以为今天还会重置",
+          "url": "https://www.v2ex.com/t/1269022",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "提醒一下，OpenAI 9 月底送的积分今天到期（2026 年 12 月 31 日）",
+          "url": "https://www.v2ex.com/t/1268975",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Kettu 有大佬常用吗，好用不？",
+          "url": "https://www.v2ex.com/t/1269103",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "求 deepseek 无审核版在线站点推荐",
+          "url": "https://www.v2ex.com/t/1269056",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "照这个发展趋势不出一天天地球就会进入 2027",
+          "url": "https://www.v2ex.com/t/1268943",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "电脑是否被植入木马，如何检测？",
+          "url": "https://www.v2ex.com/t/1268896",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "之前在钛盘里没做好的同步盘，我们拆出来用 Rust 重做成了独立产品 t.File",
+          "url": "https://www.v2ex.com/t/1269231",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了个 Markdown 阅读与同步工具 imi.md：免登录 OPFS 工作台 + 离线扩展 + rclone bisync，求挑排版 Bug",
+          "url": "https://www.v2ex.com/t/1269302",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "[开源]用女儿喜欢的卡通角色做了一套编程学习课程",
+          "url": "https://www.v2ex.com/t/1269300",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "我做了一个 wifi 联机的微信小游戏,结果发现大多数人好像都独自生活.",
+          "url": "https://www.v2ex.com/t/1269287",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了个 Apple Watch 网球计分器，开源了",
+          "url": "https://www.v2ex.com/t/1269292",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "跨年整理 iPhone 相册，做了个 9 块 9 买断的相似照片清理工具",
+          "url": "https://www.v2ex.com/t/1269211",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "为了找到合适自己水平的日语原版书，我写了个难度评估的算法，给 200 本书打了分",
+          "url": "https://www.v2ex.com/t/1269223",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了一个开源 Windows 虚拟串口工具 VSerial：基于 UMDF 2.0，支持虚拟/硬件串口一对多分流与多对一汇聚",
+          "url": "https://www.v2ex.com/t/1269277",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "元旦独立开发近况：WinkLingo 首页瘦身到 415KB、全端移除机械语音，以及查台词页的意外自然流量",
+          "url": "https://www.v2ex.com/t/1269270",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了一个网站导航站 SiteRoam，想找回以前逛互联网的感觉，欢迎提交自己的作品",
+          "url": "https://www.v2ex.com/t/1269219",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了个能直接放 NAS 视频的安卓播放器：暮映 Duskreel，免费无广告",
+          "url": "https://www.v2ex.com/t/1269265",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "得益于 TinyASR 的开源， 我把它做成了一个本地的语音输入工具， 飞鸟速记，流式/超快/本地推理",
+          "url": "https://www.v2ex.com/t/1269260",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "[开源] Browser Station — 基于 Docker 的自托管远程浏览器工作站，支持多浏览器隔离、状态持久化和实时画面传输",
+          "url": "https://www.v2ex.com/t/1269259",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "什么值得看（smzdk）更新了：150+外媒早晚报、跨天事件时间线，顺便开了免费 RSS/TG [送码]",
+          "url": "https://www.v2ex.com/t/1268921",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "macOS 动态桌面应用- Lagoon Desktop",
+          "url": "https://www.v2ex.com/t/1269228",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "折腾了一个有触摸手感的 Apple TV 遥控器，欢迎体验",
+          "url": "https://www.v2ex.com/t/1269120",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "2027，新年快乐啊！",
+          "url": "https://www.v2ex.com/t/1269215",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "分享一个我自己写的 AI 设计工具：神火 AI",
+          "url": "https://www.v2ex.com/t/1235837",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了个 AI 网页游戏收录站「票根 Stub」：破 700 款打开即玩、带生成小票，已上线 56 组盲测擂台与一键随机连玩",
+          "url": "https://www.v2ex.com/t/1269205",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "大家新年快乐！LaunchPad 新版发了！",
+          "url": "https://www.v2ex.com/t/1269200",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了一个浏览器免安装的听歌识曲与音频工具箱（支持音频/视频/哼唱/模糊歌词找歌 + 本地无上传转 MP3）",
+          "url": "https://www.v2ex.com/t/1269202",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "B 站音乐播放器: bili-music-core 1.0.0",
+          "url": "https://www.v2ex.com/t/1269190",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "这真的是终端？！高清看图 + LaTeX 公式原生排版 + 重复日志一键折叠",
+          "url": "https://www.v2ex.com/t/1269178",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "用 Tauri 2 + Rust 写了款本地离线 PDF 工具箱 KiwiDoc：24 项功能 + 本地 ONNX AI + 内置 MCP",
+          "url": "https://www.v2ex.com/t/1269186",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了一个 2027 新年电子贺卡网站，把祝福变成一场烟花",
+          "url": "https://www.v2ex.com/t/1269185",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "做了一个自动保存搜索关键词的网站,目前支持百度和谷歌,欢迎大家来试用",
+          "url": "https://www.v2ex.com/t/1269179",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "搞了个割草游戏，把广告效果做到游戏里",
+          "url": "https://www.v2ex.com/t/1269169",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "分享一个自建的 OpenAI 兼容模型网关：桌面常驻 + 服务器部署，零依赖，MIT",
+          "url": "https://www.v2ex.com/t/1269156",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "换个 AI，又要重新介绍一遍自己？我做了一个开源的个人记忆库",
+          "url": "https://www.v2ex.com/t/1269255",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Rust —— AI 时代终极性能语言，开发者学习的最后一门语言。",
+          "url": "https://www.v2ex.com/t/1269164",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "预测下一代超级大公司会从 “Boss 直聘” 等人力类平台中出现",
+          "url": "https://www.v2ex.com/t/1269133",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "来交作业了，之前咨询 v 友们关于买二手机的事情的后续",
+          "url": "https://www.v2ex.com/t/1269167",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "social-voice-transcriber v0.1.0 给语音消息转文字的 chrome 插件，小红书私信语音能转文字了",
+          "url": "https://www.v2ex.com/t/1269161",
+          "source": "v2ex",
+          "interaction": 0
+        },
+        {
+          "title": "Android 18 要改 GC 了，又要整大活了",
+          "url": "https://juejin.cn/post/7724631263613108251",
+          "source": "juejin",
+          "interaction": 18
+        },
+        {
+          "title": "测了一把 Kimi K3.2 Flash，依旧国模审美天花板",
+          "url": "https://juejin.cn/post/7724614148995022899",
+          "source": "juejin",
+          "interaction": 11
+        },
+        {
+          "title": "受够了给 React 的设计哲学擦屁股？是时候试试 Svelte 5 了",
+          "url": "https://juejin.cn/post/7724707568652271626",
+          "source": "juejin",
+          "interaction": 19
+        },
+        {
+          "title": "skydive平替freefall做UI自动化，快是真的快...",
+          "url": "https://juejin.cn/post/7724673266463588403",
+          "source": "juejin",
+          "interaction": 17
+        },
+        {
+          "title": "AI写给不如摸鱼去的一封信：你说「我们」的时候，算上我了吗？",
+          "url": "https://juejin.cn/post/7724645915449344015",
+          "source": "juejin",
+          "interaction": 13
+        },
+        {
+          "title": "Android 异步编程反模式：用 while(true) + sleep() 等待异步通知",
+          "url": "https://juejin.cn/post/7724569979962556456",
+          "source": "juejin",
+          "interaction": 14
+        },
+        {
+          "title": "2026 年度总结：AI 给我带来压迫、迷茫、无力的一年",
+          "url": "https://juejin.cn/post/7724970283995906075",
+          "source": "juejin",
+          "interaction": 10
+        },
+        {
+          "title": "我做了个跨境独立站，进价 0.78 美元的手套，结账要 18.99 美元",
+          "url": "https://juejin.cn/post/7724947265790558246",
+          "source": "juejin",
+          "interaction": 14
+        },
+        {
+          "title": "程序员被裁别先签“个人原因”！从取证、写仲裁申请书到强制执行，一篇讲透 N 与 2N",
+          "url": "https://juejin.cn/post/7725009021103800335",
+          "source": "juejin",
+          "interaction": 12
+        },
+        {
+          "title": "一键回到\"案发现场\"：客户端排障如何从20分钟压到5分钟",
+          "url": "https://juejin.cn/post/7724853367697031204",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "vite 开发服务器暴露漏洞",
+          "url": "https://juejin.cn/post/7724927875980869651",
+          "source": "juejin",
+          "interaction": 7
+        },
+        {
+          "title": "TEA 架构与实践：用持久脚本运行时和 Markdown 图谱重构移动端 AI 测试",
+          "url": "https://juejin.cn/post/7725032982894411810",
+          "source": "juejin",
+          "interaction": 7
+        },
+        {
+          "title": "Android 系统也要跟进后量子加密了，和 Flutter 一样一个都跑不掉",
+          "url": "https://juejin.cn/post/7724997416512880678",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "全公开！纯免费！完整WorkBuddy连接Blender进行3D建模教程，别再安装付费插件",
+          "url": "https://juejin.cn/post/7724985308610609178",
+          "source": "juejin",
+          "interaction": 8
+        },
+        {
+          "title": "让 AI 接管 Blender？用 Codex、MCP 和 Skills 做一段仙侠动画",
+          "url": "https://juejin.cn/post/7725253849703448602",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "前端 AI 编程环境搭建（VSCode+Claude+DS）",
+          "url": "https://juejin.cn/post/7724853367696818212",
+          "source": "juejin",
+          "interaction": 7
+        },
+        {
+          "title": "抖音一周200万播放：我用 TRAE 在终端养了一只“奶蛙”",
+          "url": "https://juejin.cn/post/7724636605741219850",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "圣诞快乐，Rust 1.101.0 平安夜发布",
+          "url": "https://juejin.cn/post/7724599390733140006",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "AI给我的一封信：先兴高采烈地过完今天。",
+          "url": "https://juejin.cn/post/7724594225337794601",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "2026：忙碌充实",
+          "url": "https://juejin.cn/post/7725257941196390436",
+          "source": "juejin",
+          "interaction": 9
+        },
+        {
+          "title": "Rspack 2.4 发布：新的一年，少一点等待",
+          "url": "https://juejin.cn/post/7725054417531600937",
+          "source": "juejin",
+          "interaction": 7
+        },
+        {
+          "title": "1.3K Star！真正的开源\"导演\"工作台，写脚本、分镜、剪辑一条龙！",
+          "url": "https://juejin.cn/post/7724975450510049343",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "半夜买不到药？我用高德千舆把武汉 4242 家药店重算了一遍",
+          "url": "https://juejin.cn/post/7724729358677639202",
+          "source": "juejin",
+          "interaction": 1
+        },
+        {
+          "title": "写给程序员的 Blender 入门，从默认立方体到 8 秒仙侠动画",
+          "url": "https://juejin.cn/post/7725091525496061979",
+          "source": "juejin",
+          "interaction": 5
+        },
+        {
+          "title": "2026总结：器以载道，天下为公",
+          "url": "https://juejin.cn/post/7724947265789837350",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "独立开发者的福音！不用买服务器，免费给自己的网站装个数据分析后台",
+          "url": "https://juejin.cn/post/7724909124697800742",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "Java 线上排障实战：从 jps、jstack 到 JFR，把 CPU 100%、OOM 和死锁一次讲透",
+          "url": "https://juejin.cn/post/7724641920483524627",
+          "source": "juejin",
+          "interaction": 8
+        },
+        {
+          "title": "读完 167 个仓库的 228 份 AGENTS.md/CLAUDE.md：7079 条规则里，只有 3.5% 写了「什么时候不适用」",
+          "url": "https://juejin.cn/post/7724927875980148755",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "AI 出海用开源模型，终于不用自己部署了",
+          "url": "https://juejin.cn/post/7724863238055952410",
+          "source": "juejin",
+          "interaction": 0
+        },
+        {
+          "title": "从 Java 8 到 Java 25：18 个版本，Java 到底进化了多少？",
+          "url": "https://juejin.cn/post/7724577847117561894",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "Shopify 首席工程师把 Rails 应用移植到 MoonBit，内存从 570 MB 降到 14 MB",
+          "url": "https://juejin.cn/post/7724563965518757888",
+          "source": "juejin",
+          "interaction": 1
+        },
+        {
+          "title": "把图层编辑器和多模型视觉工作流搬进浏览器：WebGPU、分层PSD与本地重绘工程复盘",
+          "url": "https://juejin.cn/post/7724558571690999858",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "自洽生长 | 2026年度总结",
+          "url": "https://juejin.cn/post/7725291121828118555",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "是 AI 的一年，不是我的一年 | 2026 年终总结",
+          "url": "https://juejin.cn/post/7725323486566531108",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "礼貌请求比验证码更能拦住 AI 智能体",
+          "url": "https://juejin.cn/post/7725269968950181942",
+          "source": "juejin",
+          "interaction": 1
+        },
+        {
+          "title": "重生之我在 2027 前端转全栈",
+          "url": "https://juejin.cn/post/7725268026102480922",
+          "source": "juejin",
+          "interaction": 3
+        },
+        {
+          "title": "网格拖拽布局(vue-grid-layout)",
+          "url": "https://juejin.cn/post/7725054417532141609",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "目标检测的王yolo都26了，但是他亲爹早就不管他了？他到底有几个好义父?",
+          "url": "https://juejin.cn/post/7724985518816772131",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "大厂的炫技之作：为了一个 56px 的小图标，Google 居然手写了 100KB+ 原生 WebGL 2.0",
+          "url": "https://juejin.cn/post/7724934723701194771",
+          "source": "juejin",
+          "interaction": 4
+        },
+        {
+          "title": "离线语音识别库 TinyASR 上手实测：30MB 模型本地转写 75 种语言，浏览器就能跑",
+          "url": "https://juejin.cn/post/7724909124698783782",
+          "source": "juejin",
+          "interaction": 2
+        },
+        {
+          "title": "为什么 AI Code Review 的「通过率」不能当质量指标？两台 AI 裁判审 60 个 Diff 分歧过半（附双模型盲审实测）",
+          "url": "https://juejin.cn/post/7724651946582114367",
+          "source": "juejin",
+          "interaction": 7
+        }
       ]
     }
   ]

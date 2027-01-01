@@ -97,11 +97,12 @@ def render_markdown(
     lines += ["## 中文社区热议（无 GitHub 关联，趋势背景）", ""]
     if report.topics:
         for t in report.topics:
-            links = "；".join(f"[{i.title[:40]}]({i.url})" for i in t.items[:2])
-            lines.append(f"- **{t.keyword}**（{t.count} 条）：{links}")
+            lines += [f"### {t.keyword}（{t.count} 条）", ""]
+            for it in t.items:
+                lines.append(f"- [{it.title}]({it.url})（{it.source}，互动 {it.interaction}）")
+            lines.append("")
     else:
-        lines.append("- 今日无关键词共现话题。")
-    lines.append("")
+        lines += ["- 今日无中文社区热议条目。", ""]
     lines += _section(
         "异常 / 降权标注区",
         report.anomaly,
@@ -160,7 +161,15 @@ def render_payload(
         "github_only": serialize(report.github_only),
         "anomaly": serialize(report.anomaly),
         "topics": [
-            {"keyword": t.keyword, "count": t.count, "evidence": [i.url for i in t.items]}
+            {
+                "keyword": t.keyword,
+                "count": t.count,
+                "evidence": [i.url for i in t.items],
+                "items": [
+                    {"title": i.title, "url": i.url, "source": i.source, "interaction": i.interaction}
+                    for i in t.items
+                ],
+            }
             for t in report.topics
         ],
     }

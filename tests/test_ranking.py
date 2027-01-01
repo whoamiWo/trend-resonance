@@ -54,10 +54,14 @@ def test_community_repo_reaches_resonance():
 
 
 def test_keyword_topics_groups_unmatched():
-    _, _ = _items_and_growth()
     items, _ = _items_and_growth()
-    topics = keyword_topics([i for i in items if not i.repo], top_n=3)
+    unmatched = [i for i in items if not i.repo]
+    topics = keyword_topics(unmatched, top_n=3)
     assert any("AI" in t.keyword or "国产" in t.keyword for t in topics)
+    # 全量覆盖且每条只出现一次
+    all_items = [i.url for t in topics for i in t.items]
+    assert sorted(all_items) == sorted(i.url for i in unmatched)
+    assert sum(t.count for t in topics) == len(unmatched)
 
 
 def test_report_contains_evidence_and_health():
@@ -71,5 +75,7 @@ def test_report_contains_evidence_and_health():
     )
     assert "[a/b](https://github.com/a/b)" in md
     assert "https://www.v2ex.com/t/1" in md
+    assert "https://www.v2ex.com/t/2" in md  # 中文社区热议条目全量带链接
+    assert "https://juejin.cn/post/3" in md
     assert "FAIL" in md and "timeout" in md
     assert "共振 Top" in md and "异常 / 降权标注区" in md
