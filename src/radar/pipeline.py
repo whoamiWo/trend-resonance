@@ -15,7 +15,7 @@ from radar.core.resonance import build_clusters, keyword_topics
 from radar.core.summary import LLMConfig, generate_leads
 from radar.output.report import save_report
 from radar.probe import ROOT, load_config
-from radar.sources import github, hackernews, juejin, v2ex
+from radar.sources import github, hackernews, juejin, operators, v2ex
 from radar.sources.base import SourceConfig, guard
 from radar.storage.snapshots import append_snapshot
 
@@ -37,7 +37,12 @@ async def run_pipeline(
 
     owned_client = client is None
     client = client or httpx.AsyncClient(follow_redirects=True)
+    op_client = client
     try:
+        if owned_client:
+            # 10086 等运营商站点需要 legacy TLS 重协商，与主采集客户端隔离
+            op_client = operators.make_client()
+        op_sources = cfg.get("operators", [])
         gh_items, gh_health = await guard(
             "github", "search/repositories",
             lambda: github.search_repos(client, http, gh_cfg["search_queries"], gh_cfg["per_query"]),
@@ -84,18 +89,33 @@ async def run_pipeline(
                 low_fork_star_ratio=th["low_fork_star_ratio"],
             ),
         )
+        op_items, op_health_raw = await operators.fetch_all(op_client, op_sources, http)
+        op_health = [SourceHealth.model_validate(h) for h in op_health_raw]
+
         if growth_health.ok:
             gh_health.items = len(gh_items) + len(growth)
     finally:
         if owned_client:
             await client.aclose()
+            if op_client is not client:
+                await op_client.aclose()
 
     items = gh_items + community_items
     health_list = [gh_health, meta_health, hn_health, v2_health, jj_health]
     reports_dir = out_dir or (ROOT / "data" / "reports")
-    append_snapshot(reports_dir.parent / "snapshots", run_at=now, items=items, growth=growth, health=health_list)
+    append_snapshot(
+        reports_dir.parent / "snapshots",
+        run_at=now,
+        items=items,
+        growth=growth,
+        health=health_list,
+        operator_items=op_items,
+        operator_health=op_health,
+    )
     clusters, unmatched = build_clusters(items, growth)
     ranked = rank(clusters, keyword_topics(unmatched), top_n)
+    ranked.operator_items = op_items
+    ranked.operator_health = op_health
     leads = await generate_leads(ranked, llm, client=client) if llm else {}
     md_path, json_path = save_report(
         ranked, health_list, reports_dir, run_at=now, days=days, top_n=top_n, leads=leads

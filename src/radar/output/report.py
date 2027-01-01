@@ -6,9 +6,27 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from radar.core.models import SourceHealth
+from radar.core.models import OperatorItem, SourceHealth
 from radar.core.ranker import RankedReport, ScoredCluster
 from radar.output.samples import sparkline
+
+
+def _operator_section(items: list[OperatorItem]) -> list[str]:
+    if not items:
+        return ["## 运营商动态（国内四大 + 国际）", "", "今日无运营商动态。", ""]
+    out = ["## 运营商动态（国内四大 + 国际）", ""]
+    for region, label in (("cn", "国内运营商"), ("global", "国际运营商")):
+        out += [f"### {label}", ""]
+        rows = [it for it in items if it.region == region]
+        if not rows:
+            out += ["- 今日无该组动态。", ""]
+            continue
+        for it in rows:
+            date = it.published_at.date().isoformat() if it.published_at else "未知日期"
+            src = f"{it.operator}" + (f"/{it.source_name}" if it.source_name and it.source_name != it.operator else "")
+            out.append(f"- [{it.title}]({it.url})（{src}，{date}）")
+        out.append("")
+    return out
 
 
 def _card(s: ScoredCluster, lead: str = "") -> str:
@@ -108,8 +126,9 @@ def render_markdown(
         report.anomaly,
         "今日无围栏命中的可讨论仓库。",
     )
+    lines += _operator_section(report.operator_items)
     lines += ["## 数据健康度", ""]
-    for h in health:
+    for h in health + report.operator_health:
         lines.append(
             f"- {h.source}: {'OK' if h.ok else 'FAIL'} · {h.items} 条 · {h.elapsed_s}s"
             + (f" · {h.error[:120]}" if h.error else "")
@@ -172,6 +191,20 @@ def render_payload(
             }
             for t in report.topics
         ],
+        "operators": {
+            "items": [
+                {
+                    "operator": it.operator,
+                    "region": it.region,
+                    "source_name": it.source_name,
+                    "title": it.title,
+                    "url": it.url,
+                    "published_at": it.published_at.isoformat() if it.published_at else None,
+                }
+                for it in report.operator_items
+            ],
+            "health": [h.model_dump() for h in report.operator_health],
+        },
     }
 
 
@@ -185,6 +218,7 @@ def save_report(
     top_n: int = 10,
     leads: dict[str, str] | None = None,
 ) -> tuple[Path, Path]:
+
     now = run_at or datetime.now(UTC)
     out_dir.mkdir(parents=True, exist_ok=True)
     day = now.date().isoformat()

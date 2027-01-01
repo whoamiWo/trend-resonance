@@ -119,7 +119,7 @@ def _page(title: str, body: str, subtitle: str = "") -> str:
         f"<title>{html.escape(title)}</title>\n<style>{CSS}</style></head><body><main>\n"
         f"<header><h1>{html.escape(title)}</h1>{sub}"
         '<p class="meta"><a href="index.html">← 返回归档首页</a> · <a href="feed.xml">RSS 订阅</a></p></header>\n'
-        f"{body}\n<footer>带证据链的中文开源日报 · 规则引擎生成 · 数据来源：GitHub / HN / V2EX / 掘金</footer>\n"
+        f"{body}\n<footer>带证据链的中文开源日报 · 规则引擎生成 · 数据来源：GitHub / HN / V2EX / 掘金 / 运营商官方与 C114</footer>\n"
         "</main></body></html>\n"
     )
 

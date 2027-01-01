@@ -41,6 +41,30 @@ async def test_community_discovered_repo_enters_resonance(tmp_path):
             return httpx.Response(200, json={"data": []})
         if "/stargazers/history" in url:
             return httpx.Response(200, json=[{"week": _week_ts(), "total": 300, "days": [40, 50, 60, 50, 50, 25, 25]}])
+        if "10086.cn" in url:
+            return httpx.Response(200, json={"cData": {"list": [
+                {"mainTitle": "中国移动发布算力网络进展", "detail_href": "/aboutus/news/detail_1.html",
+                 "publishTime": "2026-12-30", "source": "人民邮电报"}]}})
+        if "chinaunicom.com.cn" in url:
+            return httpx.Response(200, text=(
+                'articleList:[{articleId:"777e6de8-7f33-4180-8471-c8cd850aac71",'
+                'title:"中国联通2026年绿色发展报告发布",onlineTime:1798686058944}]'
+            ))
+        if "c114.com.cn" in url or "chinatelecom-h.com" in url:
+            xml = ('<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel>'
+                   "<item><title>运营商行业动态（测试）</title>"
+                   "<link>https://www.c114.com.cn/news/9.html</link>"
+                   "<pubDate>Tue, 30 Dec 2026 08:00:00 +0800</pubDate></item></channel></rss>")
+            return httpx.Response(200, content=xml.encode("utf-8"))
+        if "cbn.cn" in url:
+            return httpx.Response(200, text='<a href="/art/2026/1/22/art_268_48345.html">中国广电工作会议</a>')
+        if "group.ntt" in url:
+            return httpx.Response(200, text=(
+                '<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+                'xmlns="http://purl.org/rss/1.0/"><item><title>NTT research update</title>'
+                "<link>https://group.ntt/en/newsrelease/n1.html</link></item></rdf:RDF>"))
+        if "verizon.com" in url:
+            return httpx.Response(200, text='<a href="/about/news/verizon-q4-results">Verizon Q4 results</a>')
         if url.endswith(("/repos/astral-sh/uv", "/repos/other/repo")):
             repo = url.rsplit("/repos/", 1)[1]
             return httpx.Response(200, json={
@@ -62,3 +86,13 @@ async def test_community_discovered_repo_enters_resonance(tmp_path):
     assert set(uv["sources"]) == {"github", "hackernews", "v2ex"}
     assert uv["delta_30d"] > 0
     assert "https://github.com/astral-sh/uv" in md.read_text(encoding="utf-8")
+    # 运营商动态独立分栏：全量条目带原文链接，健康度逐源上报
+    md_text = md.read_text(encoding="utf-8")
+    assert "## 运营商动态（国内四大 + 国际）" in md_text
+    assert "[中国移动发布算力网络进展](https://www.10086.cn/aboutus/news/detail_1.html)" in md_text
+    assert "column01?id=777e6de8-7f33-4180-8471-c8cd850aac71" in md_text
+    assert "[中国广电工作会议](https://www.cbn.cn/art/2026/1/22/art_268_48345.html)" in md_text
+    assert "operator:china-mobile: OK" in md_text
+    payload_ops = payload["operators"]
+    assert payload_ops["health"] and all(h["ok"] for h in payload_ops["health"])
+    assert any(it["operator"] == "中国移动" for it in payload_ops["items"])

@@ -12,6 +12,7 @@
 | HN Algolia | 可用 | `search_by_date` 返回标题/URL/points/comments，最稳的英文信号 |
 | V2EX | 镜像可用 | `www.v2ex.com` 超时；`global.v2ex.co/feed/tab/{tech,creative}.xml` 可用（Atom，不含回复数） |
 | 掘金 | 官方接口可用 | `rsshub.app` 超时；`content_api/v1/content/article_rank` 可用且含 view/like/collect/comment |
+| 运营商官方（移动/联通/电信/广电）+ C114 + NTT/Verizon | 可用（2027-01-01 实测） | 「运营商动态」独立分栏，不参与共振排序；移动 JSON、联通 SSR、电信香港 RSS、C114 GB2312 RSS、广电 HTML、NTT RDF、Verizon HTML，共 7 源逐源健康度上报。仅取标题+原文链接+来源+日期，不转载正文；电信香港 RSS 条款限个人非商业参考 |
 
 ## 运行
 

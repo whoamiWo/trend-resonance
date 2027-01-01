@@ -38,3 +38,59 @@ juejin:
   categories: [1, 2, 4, 8]
   type: hot
   rsshub_fallback: https://rsshub.app/juejin/trending/all/weekly
+
+# 运营商动态独立分栏（不参与共振排序）：全部源已于 2027-01-01 实测可达。
+# 合规边界：仅取标题、原文链接、来源与日期，不转载正文。
+# 10086 与部分国内站点要求 legacy TLS 重协商，采集器用放宽的 SSL 上下文访问。
+operators:
+  - id: china-mobile
+    label: 中国移动
+    region: cn
+    type: json
+    url: https://www.10086.cn/aboutus/news/groupnews/5018449_5585_11769.json
+    list_path: cData.list
+    fields:
+      title: mainTitle
+      url: detail_href
+      date: publishTime
+    limit: 15
+  - id: china-unicom
+    label: 中国联通
+    region: cn
+    type: ssr
+    url: https://www.chinaunicom.com.cn/43/menu01/1/column01
+    article_url_template: https://www.chinaunicom.com.cn/43/menu01/1/column01?id={article_id}
+    limit: 15
+  - id: china-telecom
+    label: 中国电信(香港)
+    region: cn
+    type: rss
+    url: https://www.chinatelecom-h.com/sc/global/rss/latestupdate.xml
+    limit: 15
+  - id: c114
+    label: C114通信网·运营
+    region: cn
+    type: rss
+    url: https://www.c114.com.cn/rss/rss_news_21.xml
+    encoding: gb2312
+    limit: 25
+  - id: china-cbn
+    label: 中国广电
+    region: cn
+    type: html
+    url: https://www.cbn.cn/
+    link_pattern: /art/
+    limit: 15
+  - id: ntt
+    label: NTT集团
+    region: global
+    type: rdf
+    url: https://group.ntt/en/newsrelease/rss/release.rdf
+    limit: 10
+  - id: verizon
+    label: Verizon
+    region: global
+    type: html
+    url: https://www.verizon.com/about/news
+    link_pattern: "^/about/news/[^\"']+"
+    limit: 10

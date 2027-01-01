@@ -10,7 +10,7 @@ from typing import TypeVar
 import httpx
 from pydantic import BaseModel
 
-from radar.core.models import SourceHealth, SourceName
+from radar.core.models import SourceHealth
 
 T = TypeVar("T")
 HEADERS = {
@@ -75,7 +75,7 @@ async def request(
 
 
 async def guard(
-    source: SourceName,
+    source: str,
     endpoint: str,
     fn: Callable[[], T],
 ) -> tuple[T, SourceHealth]:

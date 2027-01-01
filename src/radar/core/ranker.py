@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from radar.core.models import OperatorItem, SourceHealth
 from radar.core.resonance import Cluster, TopicBucket
 
 
@@ -22,6 +23,9 @@ class RankedReport:
     github_only: list[ScoredCluster] = field(default_factory=list)
     anomaly: list[ScoredCluster] = field(default_factory=list)
     topics: list[TopicBucket] = field(default_factory=list)
+    # 运营商动态独立分栏：不参与共振排序，仅作趋势背景
+    operator_items: list[OperatorItem] = field(default_factory=list)
+    operator_health: list[SourceHealth] = field(default_factory=list)
 
 
 def percentile(values: list[float]) -> dict[int, float]:

@@ -6,7 +6,7 @@ import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from radar.core.models import Item, RepoGrowth, SourceHealth
+from radar.core.models import Item, OperatorItem, RepoGrowth, SourceHealth
 
 
 def append_snapshot(
@@ -16,6 +16,8 @@ def append_snapshot(
     items: list[Item],
     growth: list[RepoGrowth],
     health: list[SourceHealth],
+    operator_items: list[OperatorItem] | None = None,
+    operator_health: list[SourceHealth] | None = None,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     day = run_at.astimezone(UTC).date().isoformat()
@@ -25,7 +27,9 @@ def append_snapshot(
         lines.append(json.dumps({"kind": "item", **it.model_dump(mode="json")}, ensure_ascii=False))
     for g in growth:
         lines.append(json.dumps({"kind": "growth", **g.model_dump(mode="json")}, ensure_ascii=False))
-    for h in health:
+    for op in operator_items or []:
+        lines.append(json.dumps({"kind": "operator_item", **op.model_dump(mode="json")}, ensure_ascii=False))
+    for h in health + (operator_health or []):
         lines.append(json.dumps({"kind": "health", **h.model_dump(mode="json")}, ensure_ascii=False))
     # 同一天重跑覆盖当日文件；跨日文件只增不改，保证历史不可变且可复现
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

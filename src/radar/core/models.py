@@ -5,6 +5,19 @@ from pydantic import BaseModel, Field
 
 SourceName = Literal["github", "hackernews", "v2ex", "juejin"]
 
+OperatorRegion = Literal["cn", "global"]
+
+
+class OperatorItem(BaseModel):
+    """运营商官方动态条目：独立分栏展示，不进入共振排序。"""
+
+    operator: str
+    region: OperatorRegion = "cn"
+    source_name: str = ""
+    title: str
+    url: str
+    published_at: datetime | None = None
+
 
 class Item(BaseModel):
     source: SourceName
@@ -30,7 +43,7 @@ class RepoGrowth(BaseModel):
 
 
 class SourceHealth(BaseModel):
-    source: SourceName
+    source: str  # 四个主源或 operator:<id>，运营商源需可承载自定义标识
     ok: bool
     items: int = 0
     endpoint: str = ""
