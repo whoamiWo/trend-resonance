@@ -1,0 +1,455 @@
+{
+  "run_at": "2027-01-01T07:47:35.878562+00:00",
+  "days": 30,
+  "top_n": 10,
+  "health": [
+    {
+      "source": "github",
+      "ok": true,
+      "items": 109,
+      "endpoint": "search/repositories",
+      "error": "",
+      "elapsed_s": 4.41
+    },
+    {
+      "source": "github",
+      "ok": true,
+      "items": 10,
+      "endpoint": "repos/{owner}/{repo}",
+      "error": "",
+      "elapsed_s": 5.82
+    },
+    {
+      "source": "hackernews",
+      "ok": true,
+      "items": 100,
+      "endpoint": "search_by_date",
+      "error": "",
+      "elapsed_s": 1.93
+    },
+    {
+      "source": "v2ex",
+      "ok": true,
+      "items": 100,
+      "endpoint": "https://global.v2ex.co/feed/tab/tech.xml,https://global.v2ex.co/feed/tab/creative.xml",
+      "error": "",
+      "elapsed_s": 2.31
+    },
+    {
+      "source": "juejin",
+      "ok": true,
+      "items": 50,
+      "endpoint": "https://api.juejin.cn/content_api/v1/content/article_rank",
+      "error": "",
+      "elapsed_s": 0.57
+    }
+  ],
+  "resonance": [
+    {
+      "repo": "davidbellamy/claude-sift-beacon-evidence",
+      "sources": [
+        "github",
+        "hackernews"
+      ],
+      "multi_source": 2,
+      "score": 0.5146,
+      "growth_percentile": 37.5,
+      "community_percentile": 100.0,
+      "delta_30d": 541,
+      "stars_total": 541,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "dejavumoe/typedown",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.3594,
+      "growth_percentile": 33.3,
+      "community_percentile": 43.8,
+      "delta_30d": 139,
+      "stars_total": 139,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1266617"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "exoharness/firecracker-macos",
+      "sources": [
+        "github",
+        "hackernews"
+      ],
+      "multi_source": 2,
+      "score": 0.4648,
+      "growth_percentile": 29.2,
+      "community_percentile": 91.7,
+      "delta_30d": 96,
+      "stars_total": 96,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/exoharness/firecracker-macos"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "windshare/windshare",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.3303,
+      "growth_percentile": 25.0,
+      "community_percentile": 43.8,
+      "delta_30d": 48,
+      "stars_total": 49,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1268414"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "yanghanqing/tinyplay",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.3156,
+      "growth_percentile": 20.8,
+      "community_percentile": 43.8,
+      "delta_30d": 15,
+      "stars_total": 271,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1269157"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "kevinnbass/anthropic-political-money-and-network",
+      "sources": [
+        "github",
+        "hackernews"
+      ],
+      "multi_source": 2,
+      "score": 0.4313,
+      "growth_percentile": 16.7,
+      "community_percentile": 95.8,
+      "delta_30d": 14,
+      "stars_total": 14,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "aosstudio/studio",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.2866,
+      "growth_percentile": 12.5,
+      "community_percentile": 43.8,
+      "delta_30d": 11,
+      "stars_total": 11,
+      "anomaly_flags": [
+        "单日增星占比>60%（峰值 8/11）"
+      ],
+      "evidence": [
+        "https://www.v2ex.com/t/1269189"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "hikwin/obsidian-ignis-android",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.2719,
+      "growth_percentile": 8.3,
+      "community_percentile": 43.8,
+      "delta_30d": 2,
+      "stars_total": 3,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1269158"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "buir5/smooth-cn",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.2575,
+      "growth_percentile": 4.2,
+      "community_percentile": 43.8,
+      "delta_30d": 1,
+      "stars_total": 1,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1269237"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "wilksu/voice-type",
+      "sources": [
+        "github",
+        "v2ex"
+      ],
+      "multi_source": 2,
+      "score": 0.2428,
+      "growth_percentile": 0.0,
+      "community_percentile": 43.8,
+      "delta_30d": 0,
+      "stars_total": 0,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://www.v2ex.com/t/1269172"
+      ],
+      "lead": ""
+    }
+  ],
+  "github_only": [
+    {
+      "repo": "morluto/rea",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.4595,
+      "growth_percentile": 100.0,
+      "community_percentile": 43.8,
+      "delta_30d": 32714,
+      "stars_total": 518620,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/morluto/rea"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "mattpocock/skills",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.4448,
+      "growth_percentile": 95.8,
+      "community_percentile": 43.8,
+      "delta_30d": 26803,
+      "stars_total": 363870,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/mattpocock/skills"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "affaan-m/ecc",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.4304,
+      "growth_percentile": 91.7,
+      "community_percentile": 43.8,
+      "delta_30d": 18527,
+      "stars_total": 332818,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/affaan-m/ECC"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "obra/superpowers",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.4157,
+      "growth_percentile": 87.5,
+      "community_percentile": 43.8,
+      "delta_30d": 16100,
+      "stars_total": 346666,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/obra/superpowers"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "deepseek-ai/deepseek-harness",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.401,
+      "growth_percentile": 83.3,
+      "community_percentile": 43.8,
+      "delta_30d": 14320,
+      "stars_total": 303500,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/deepseek-ai/deepseek-harness"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "nousresearch/hermes-agent",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.3867,
+      "growth_percentile": 79.2,
+      "community_percentile": 43.8,
+      "delta_30d": 11968,
+      "stars_total": 278626,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/NousResearch/hermes-agent"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "awesome-selfhosted/awesome-selfhosted",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.372,
+      "growth_percentile": 75.0,
+      "community_percentile": 43.8,
+      "delta_30d": 9827,
+      "stars_total": 352047,
+      "anomaly_flags": [
+        "合集类仓库"
+      ],
+      "evidence": [
+        "https://github.com/awesome-selfhosted/awesome-selfhosted"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.3573,
+      "growth_percentile": 70.8,
+      "community_percentile": 43.8,
+      "delta_30d": 6923,
+      "stars_total": 343966,
+      "anomaly_flags": [
+        "合集类仓库"
+      ],
+      "evidence": [
+        "https://github.com/vinta/awesome-python"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "codecrafters-io/build-your-own-x",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.3429,
+      "growth_percentile": 66.7,
+      "community_percentile": 43.8,
+      "delta_30d": 6712,
+      "stars_total": 572695,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/codecrafters-io/build-your-own-x"
+      ],
+      "lead": ""
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "sources": [
+        "github"
+      ],
+      "multi_source": 1,
+      "score": 0.3282,
+      "growth_percentile": 62.5,
+      "community_percentile": 43.8,
+      "delta_30d": 5820,
+      "stars_total": 507668,
+      "anomaly_flags": [],
+      "evidence": [
+        "https://github.com/public-apis/public-apis"
+      ],
+      "lead": ""
+    }
+  ],
+  "anomaly": [],
+  "topics": [
+    {
+      "keyword": "claude",
+      "count": 15,
+      "evidence": [
+        "https://www.v2ex.com/t/1269220",
+        "https://www.v2ex.com/t/1269218",
+        "https://www.v2ex.com/t/1269183"
+      ]
+    },
+    {
+      "keyword": "agent",
+      "count": 10,
+      "evidence": [
+        "https://www.v2ex.com/t/1268971",
+        "https://www.v2ex.com/t/1268767",
+        "https://www.v2ex.com/t/1269171"
+      ]
+    },
+    {
+      "keyword": "mac",
+      "count": 8,
+      "evidence": [
+        "https://www.v2ex.com/t/1269266",
+        "https://www.v2ex.com/t/1269243",
+        "https://www.v2ex.com/t/1269236"
+      ]
+    },
+    {
+      "keyword": "codex",
+      "count": 5,
+      "evidence": [
+        "https://www.v2ex.com/t/1269218",
+        "https://www.v2ex.com/t/1268683",
+        "https://www.v2ex.com/t/1268814"
+      ]
+    },
+    {
+      "keyword": "code",
+      "count": 5,
+      "evidence": [
+        "https://www.v2ex.com/t/1269218",
+        "https://www.v2ex.com/t/1269225",
+        "https://www.v2ex.com/t/1268814"
+      ]
+    }
+  ]
+}

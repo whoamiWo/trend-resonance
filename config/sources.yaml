@@ -1,0 +1,40 @@
+timezone: Asia/Shanghai
+window_days: 30
+top_n: 10
+
+thresholds:
+  anomaly_daily_share: 0.60
+  anomaly_min_repo_age_days: 14
+  low_fork_star_ratio: 0.01
+  min_stars: 50
+  candidate_repos: 15
+  community_candidate_repos: 10
+
+github:
+  api: https://api.github.com
+  api_version: "2026-03-10"
+  search_queries:
+    - "stars:>=80 pushed:>2026-12-01 sort:stars"
+    - "created:>2026-11-01 stars:>=30 sort:stars"
+    - "topic:ai stars:>=100 pushed:>2026-12-01 sort:stars"
+  per_query: 30
+
+hackernews:
+  api: https://hn.algolia.com/api/v1
+  lookback_days: 14
+  hits: 100
+
+v2ex:
+  feeds:
+    - https://global.v2ex.co/feed/tab/tech.xml
+    - https://global.v2ex.co/feed/tab/creative.xml
+  fallback_feeds:
+    - https://www.v2ex.com/index.xml
+    - https://www.v2ex.com/feed/tab/hot.xml
+
+juejin:
+  # 实测官方公开热榜接口可直接返回 view/like/collect/comment，无需 RSSHub
+  api: https://api.juejin.cn/content_api/v1/content/article_rank
+  categories: [1, 2, 4, 8]
+  type: hot
+  rsshub_fallback: https://rsshub.app/juejin/trending/all/weekly
