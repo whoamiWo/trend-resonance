@@ -22,7 +22,7 @@ def _repo_card(g: RepoGrowth, items: list[Item], judgment: str) -> str:
     src_links = [it for it in items if it.repo == g.repo and it.source != "github"][:2]
     flags = "；".join(g.anomaly_flags) if g.anomaly_flags else "未见明显异常围栏命中"
     lines = [
-        f"### {g.repo}",
+        f"### [{g.repo}](https://github.com/{g.repo})",
         "",
         f"**判断**：{judgment}",
         "",

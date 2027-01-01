@@ -69,7 +69,7 @@ def test_report_contains_evidence_and_health():
         [SourceHealth(source="github", ok=True, items=2), SourceHealth(source="v2ex", ok=False, error="timeout")],
         run_at=datetime(2027, 1, 1, tzinfo=UTC), days=30, top_n=5,
     )
-    assert "https://github.com/a/b" in md
+    assert "[a/b](https://github.com/a/b)" in md
     assert "https://www.v2ex.com/t/1" in md
     assert "FAIL" in md and "timeout" in md
     assert "共振 Top" in md and "异常 / 降权标注区" in md

@@ -18,8 +18,9 @@ def _card(s: ScoredCluster, lead: str = "") -> str:
         return ""
     flags = "；".join(g.anomaly_flags) if g.anomaly_flags else "未见明显异常围栏命中"
     sources = "、".join(c.sources)
+    repo_url = f"https://github.com/{c.repo}"
     lines = [
-        f"### {c.repo} · 多源×{c.multi_source}",
+        f"### [{c.repo}]({repo_url}) · 多源×{c.multi_source}",
         "",
     ]
     if lead:
@@ -29,7 +30,7 @@ def _card(s: ScoredCluster, lead: str = "") -> str:
         f"- 日增星曲线：`{sparkline(g.daily)}` · 增速分位 {s.growth_percentile} · 互动分位 {s.community_percentile}",
         f"- 命中源：{sources} · 共振分 {s.score}",
         f"- 风险标注：{flags}",
-        f"- 证据：[仓库](https://github.com/{c.repo}) · [Star 历史](https://api.github.com/repos/{c.repo}/stargazers/history)",
+        f"- 证据：[30 天逐日 Star 历史](https://api.github.com/repos/{c.repo}/stargazers/history) · [GitHub 仓库]({repo_url})",
     ]
     for it in c.items:
         if it.source != "github":
@@ -49,8 +50,8 @@ def _section(title: str, rows: list[ScoredCluster], empty_note: str) -> list[str
         flag = " · ⚠ " + "；".join(c.growth.anomaly_flags) if c.growth.anomaly_flags else ""
         hn = " · 已有 HN 讨论" if "hackernews" in c.sources else ""
         out.append(
-            f"{i}. `{c.repo}` 多源×{c.multi_source} (+{c.growth.delta_30d} / 分位 {s.growth_percentile})"
-            f" · [来源](https://github.com/{c.repo}){hn}{flag}"
+            f"{i}. [{c.repo}](https://github.com/{c.repo}) 多源×{c.multi_source}"
+            f" (+{c.growth.delta_30d} / 分位 {s.growth_percentile}){hn}{flag}"
         )
     out.append("")
     return out
@@ -135,6 +136,7 @@ def render_payload(
         return [
             {
                 "repo": s.cluster.repo,
+                "repo_url": f"https://github.com/{s.cluster.repo}",
                 "sources": s.cluster.sources,
                 "multi_source": s.cluster.multi_source,
                 "score": s.score,
