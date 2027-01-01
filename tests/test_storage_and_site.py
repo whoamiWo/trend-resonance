@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
 from radar.core.models import Item, RepoGrowth, SourceHealth
-from radar.output.site import build_site
+from radar.output.site import build_site, md_to_html
 from radar.storage.snapshots import append_snapshot, load_growth_snapshots
 
 
@@ -32,5 +32,15 @@ def test_build_site_generates_index_and_rss(tmp_path):
     assert "2027-01-01" in index.read_text(encoding="utf-8")
     body = rss.read_text(encoding="utf-8")
     assert "<rss version=\"2.0\">" in body
-    assert "https://who.github.io/radar/reports/2027-01-01.md" in body
+    assert "https://who.github.io/radar/reports/2027-01-01.html" in body
     assert (tmp_path / "site" / "reports" / "2027-01-01.md").exists()
+    assert (tmp_path / "site" / "reports" / "2027-01-01.html").exists()
+    assert "<h3>a/b</h3>" in (tmp_path / "site" / "reports" / "2027-01-01.html").read_text(encoding="utf-8")
+
+
+def test_md_to_html_escapes_and_rejects_js_links():
+    out = md_to_html("# 标题\n\n[点我](javascript:alert(1)) 与 <script>x</script>\n\n- 项目 **加粗** `code`")
+    assert "<h1>标题</h1>" in out
+    assert '<a href="javascript:' not in out
+    assert "&lt;script&gt;" in out
+    assert "<strong>加粗</strong>" in out and "<code>code</code>" in out
