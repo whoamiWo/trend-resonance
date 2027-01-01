@@ -1,8 +1,14 @@
 # Trend Resonance Radar
 
-面向中文开发者的「带证据链的中文开源日报」。当前状态：**Day 0 探针 + Day 1–4 核心管线已跑通**；调度（GitHub Actions）与推广投放尚未开始。
+面向中文开发者的「带证据链的中文开源日报」。每日自动产出：GitHub 真实增速 × 多社区共振排序，所有结论可点回逐日 Star 历史、原帖与运营商官方原文链接。
 
-计划全文见 `electric-thunder-tesla-FvHcyLvI.md`，访谈提纲见 `docs/interview-guide.md`。
+- **在线阅读**：https://whoamiwo.github.io/trend-resonance/ （首页含最新一期 + 按年月归档，支持 [RSS 订阅](https://whoamiwo.github.io/trend-resonance/feed.xml)）
+- **为什么可信**：纯规则引擎、零 LLM 依赖（导读可选 LLM），多源共振才上榜；异常增速只标注不静默过滤；发现错误结论可提 Issue，下一期会公开标注修正。
+- **样板日报**：`docs/samples/` 三份（头版判断 / 共振榜 / 复核向）。
+
+当前状态：**Day 0 探针 + 核心管线已跑通**，含「运营商动态」独立分栏（移动/联通/电信/广电官方 + C114 + NTT/Verizon，共 7 源）。
+
+访谈提纲见 `docs/interview-guide.md`。
 
 ## 当前状态（2027-01-01 实测）
 

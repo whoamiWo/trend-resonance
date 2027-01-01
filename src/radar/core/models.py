@@ -49,6 +49,7 @@ class SourceHealth(BaseModel):
     endpoint: str = ""
     error: str = ""
     elapsed_s: float = 0.0
+    min_items: int = 0  # >0 且 ok 时覆盖数低于该阈值将在日报标黄提醒
 
 
 class ProbeResult(BaseModel):

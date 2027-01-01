@@ -39,6 +39,7 @@ class OperatorSource(BaseModel):
     link_pattern: str = ""
     article_url_template: str = ""
     limit: int = 15
+    min_items: int = 3  # 采到条数低于该值（但未失败）时在日报健康度区标黄
 
 
 def make_client() -> httpx.AsyncClient:
@@ -267,6 +268,7 @@ async def fetch_all(
                     "endpoint": src.url,
                     "error": "",
                     "elapsed_s": round(time.monotonic() - started, 2),
+                    "min_items": src.min_items,
                 }
             )
         except Exception as exc:  # noqa: BLE001 - 单源失败必须隔离

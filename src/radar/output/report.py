@@ -129,8 +129,13 @@ def render_markdown(
     lines += _operator_section(report.operator_items)
     lines += ["## 数据健康度", ""]
     for h in health + report.operator_health:
+        note = (
+            f" ⚠ 覆盖偏低（<{h.min_items} 条，源页面可能改版或反爬收紧）"
+            if h.ok and h.min_items and h.items < h.min_items
+            else ""
+        )
         lines.append(
-            f"- {h.source}: {'OK' if h.ok else 'FAIL'} · {h.items} 条 · {h.elapsed_s}s"
+            f"- {h.source}: {'OK' if h.ok else 'FAIL'} · {h.items} 条 · {h.elapsed_s}s{note}"
             + (f" · {h.error[:120]}" if h.error else "")
         )
     lines += [

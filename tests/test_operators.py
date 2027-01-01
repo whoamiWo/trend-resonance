@@ -153,7 +153,11 @@ def test_report_operator_section_empty():
 def test_operator_health_merges_into_health_section():
     report = RankedReport(operator_health=[
         SourceHealth(source="operator:china-mobile", ok=False, error="boom"),
+        SourceHealth(source="operator:verizon", ok=True, items=1, min_items=3),
+        SourceHealth(source="operator:c114", ok=True, items=20, min_items=3),
     ])
     health = [SourceHealth(source="github", ok=True)]
     md = render_markdown(report, health, run_at=datetime.now(UTC), days=30, top_n=5)
     assert "operator:china-mobile: FAIL" in md
+    assert "operator:verizon: OK · 1 条" in md and "⚠ 覆盖偏低" in md
+    assert "operator:c114: OK · 20 条" in md and md.count("⚠ 覆盖偏低") == 1
