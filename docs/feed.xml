@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>中文开源日报 · 带证据链的技术趋势</title>
-<link>https://github.com</link>
+<link>https://github.com/whoamiWo/trend-resonance</link>
 <description>每天 3 条带 30 天真实日增星、社区原帖链接与风险标注的中文开源判断。</description>
-<lastBuildDate>Fri, 01 Jan 2027 07:48:03 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 10:38:23 GMT</lastBuildDate>
     <item><title>中文开源日报 2027-01-01</title><link>reports/2027-01-01.md</link><guid>reports/2027-01-01.md</guid><pubDate>2027-01-01T00:00:00+08:00</pubDate></item>
 </channel></rss>

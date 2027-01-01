@@ -28,6 +28,7 @@ def test_build_site_generates_index_and_rss(tmp_path):
     reports.mkdir()
     (reports / "2027-01-01.md").write_text("# 中文开源日报\n\n### a/b\n证据链\n", encoding="utf-8")
     index, rss = build_site(reports, tmp_path / "site", repo_slug="who.github.io/radar")
+    assert index.name == "index.html"
     assert "2027-01-01" in index.read_text(encoding="utf-8")
     body = rss.read_text(encoding="utf-8")
     assert "<rss version=\"2.0\">" in body

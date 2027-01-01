@@ -21,7 +21,7 @@ PYTHONPATH=src python3 -m radar run --days 30 --top 10 --no-llm   # 完整管线
 PYTHONPATH=src python3 -m radar run --from-probe                   # 用录制探针数据离线回放，零 API 消耗
 PYTHONPATH=src python3 -m radar probe       # Day 0 探针：四源实测 + 命中率 + 负例样本
 PYTHONPATH=src python3 -m radar samples     # 生成 3 份「3 条判断 + 证据链」样板日报
-PYTHONPATH=src python3 -m radar site        # 生成静态首页 + RSS（docs/site/）
+PYTHONPATH=src python3 -m radar site        # 生成静态首页 + RSS（docs/）
 pytest -q && ruff check .
 
 # 或创建独立虚拟环境：python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
@@ -31,7 +31,7 @@ GitHub 未认证 core 仅 60 次/小时，建议配置 `GITHUB_TOKEN`（5000 次
 
 ## 定时调度
 
-`.github/workflows/radar.yml` 每日 UTC 00:00（北京时间 08:00）运行，先过 `ruff` + `pytest` 门禁，再出报、写按日 JSONL 快照（`data/snapshots/`）、生成静态首页与 RSS（`docs/site/`，含 `reports/` 归档）并自动回提交。失败时自动写「今日停更 + 原因」公告，不输出残缺日报。可选配置仓库 secret `RADAR_GITHUB_TOKEN`（PAT，5000 次/小时）；不配置时回退到 Actions 内置 `GITHUB_TOKEN`（1000 次/小时/仓），本项目的调用量在预算内。
+`.github/workflows/radar.yml` 每日 UTC 00:00（北京时间 08:00）运行，先过 `ruff` + `pytest` 门禁，再出报、写按日 JSONL 快照（`data/snapshots/`）、生成静态首页与 RSS（`docs/`，含 `reports/` 归档）并自动回提交。失败时自动写「今日停更 + 原因」公告，不输出残缺日报。可选配置仓库 secret `RADAR_GITHUB_TOKEN`（PAT，5000 次/小时）；不配置时回退到 Actions 内置 `GITHUB_TOKEN`（1000 次/小时/仓），本项目的调用量在预算内。
 
 ## 可选 LLM 导读
 
