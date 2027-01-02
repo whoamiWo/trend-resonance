@@ -140,6 +140,9 @@ def _issue_title(day: str, reports_dir: Path) -> str:
     return f"中文开源日报 {day}"
 
 
+DEFAULT_SITE_BASE = "https://whoamiwo.github.io/trend-resonance"
+
+
 def build_site(
     reports_dir: Path | None = None,
     out_dir: Path | None = None,
@@ -158,7 +161,8 @@ def build_site(
             _page(_issue_title(src.stem, reports), md_to_html(md)), encoding="utf-8"
         )
     files = sorted(target_reports.glob("????-??-??.md"), reverse=True)
-    base = f"https://{repo_slug}" if repo_slug else ""
+    # RSS 阅读器要求绝对链接：未显式传入时回落到本项目的 Pages 地址，避免产出相对链接
+    base = f"https://{repo_slug}" if repo_slug else DEFAULT_SITE_BASE
 
     by_month: dict[tuple[str, str], list[Path]] = defaultdict(list)
     for p in files:
@@ -206,7 +210,7 @@ def build_site(
 
     items = []
     for p in files[:30]:
-        link = f"{base}/reports/{p.stem}.html" if base else f"reports/{p.stem}.html"
+        link = f"{base}/reports/{p.stem}.html"
         items.append(
             f"    <item><title>{html.escape(_issue_title(p.stem, reports))}</title><link>{link}</link>"
             f"<guid>{link}</guid><pubDate>{p.stem}T08:00:00+08:00</pubDate></item>"
@@ -217,7 +221,7 @@ def build_site(
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<rss version="2.0"><channel>',
             "<title>中文开源日报 · 带证据链的技术趋势</title>",
-            f"<link>{base or 'https://github.com/whoamiWo/trend-resonance'}</link>",
+            f"<link>{base}</link>",
             "<description>每天 3 条带 30 天真实日增星、社区原帖链接与风险标注的中文开源判断。</description>",
             f"<lastBuildDate>{now}</lastBuildDate>",
             *items,

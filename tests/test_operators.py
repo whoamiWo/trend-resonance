@@ -1,7 +1,7 @@
 """运营商动态采集器离线测试：五类源解析、链接补齐、失败隔离与日报渲染。"""
 
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import httpx
 
@@ -98,12 +98,58 @@ def test_parse_ssr_unicom():
 
 
 def test_parse_html_cbn_dates():
-    html = '<a href="/art/2026/1/22/art_268_48345.html">中国广电召开2026年度工作会议</a>' \
+    today = datetime.now(UTC)
+    recent = f"/art/{today.year}/{today.month}/{today.day}/art_268_48345.html"
+    html = f'<a href="{recent}">中国广电召开2026年度工作会议</a>' \
            '<a href="/col/col97/index.html">栏目页不应命中</a>'
     items = _parse_html(_test_source(CBN_CFG), html)
     assert len(items) == 1
     assert items[0].title == "中国广电召开2026年度工作会议"
-    assert items[0].published_at is not None and items[0].published_at.month == 1
+    assert items[0].published_at is not None and items[0].published_at.date() == today.date()
+    assert items[0].url == f"https://www.cbn.cn{recent}"
+
+
+def test_parse_html_aria_label_fallback_for_icon_cards():
+    html = (
+        '<a aria-label="Verizon Q4 results" href="/about/news/q4-results"></a>'
+        '<a href="/about/news/img-card"><img alt="Image card title" /></a>'
+        '<a href="/about/news/plain">Plain title</a>'
+    )
+    cfg = {**CBN_CFG, "id": "verizon", "label": "Verizon", "region": "global",
+           "url": "https://www.verizon.com/about/news", "link_pattern": "^/about/news/",
+           "max_age_days": 0}
+    items = _parse_html(_test_source(cfg), html)
+    titles = {i.url.rsplit("/", 1)[-1]: i.title for i in items}
+    assert titles == {
+        "q4-results": "Verizon Q4 results",
+        "img-card": "Image card title",
+        "plain": "Plain title",
+    }
+
+
+def test_rss_strips_trailing_gt_and_old_items():
+    old = (datetime.now(UTC) - timedelta(days=400)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+    xml = (
+        '<?xml version="1.0"?><rss version="2.0"><channel>'
+        "<item><title><![CDATA[新闻稿 - 某项荣誉奖>]]></title>"
+        "<link>https://example.com/new</link>"
+        "<pubDate>Mon, 30 Nov 2026 08:00:00 GMT</pubDate></item>"
+        f"<item><title>超过窗口的旧闻</title><link>https://example.com/old</link>"
+        f"<pubDate>{old}</pubDate></item>"
+        "</channel></rss>"
+    )
+    items = _parse_rss(_test_source(C114_CFG), xml)
+    assert [i.url for i in items] == ["https://example.com/new"]
+    assert items[0].title == "新闻稿 - 某项荣誉奖"
+
+
+def test_ssl_context_enables_legacy_server_connect():
+    from radar.sources.operators import ssl_context
+
+    ctx = ssl_context()
+    # OpenSSL SSL_OP_LEGACY_SERVER_CONNECT 原始位为 0x4，3.12 无具名常量也要置位
+    assert ctx.options & 0x00000004
+    assert ctx.verify_mode != 0  # 仅放宽重协商，不关闭证书校验
 
 
 def test_fetch_all_isolates_single_source_failure():

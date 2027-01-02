@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import ssl
 import time
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from typing import Literal
@@ -40,13 +40,25 @@ class OperatorSource(BaseModel):
     article_url_template: str = ""
     limit: int = 15
     min_items: int = 3  # 采到条数低于该值（但未失败）时在日报健康度区标黄
+    max_age_days: int = 90  # 超过该天数的旧闻不再展示；<=0 表示不过滤
+
+
+LEGACY_SERVER_CONNECT_FLAG = getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x00000004)
+
+
+def ssl_context() -> ssl.SSLContext:
+    """10086 等国内站点要求 legacy TLS 重协商，默认上下文会握手失败。
+
+    Python 3.12/3.13 未暴露具名常量，回落 OpenSSL 原始位
+    SSL_OP_LEGACY_SERVER_CONNECT=0x4；3.14+ 直接用具名常量。
+    """
+    ctx = ssl.create_default_context()
+    ctx.options |= LEGACY_SERVER_CONNECT_FLAG
+    return ctx
 
 
 def make_client() -> httpx.AsyncClient:
-    """10086 等国内站点要求 legacy TLS 重协商，默认上下文会握手失败。"""
-    ctx = ssl.create_default_context()
-    ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0)
-    return httpx.AsyncClient(follow_redirects=True, verify=ctx)
+    return httpx.AsyncClient(follow_redirects=True, verify=ssl_context())
 
 
 def _unescape_ssr(text: str) -> str:
@@ -98,10 +110,13 @@ def _parse_json(source: OperatorSource, payload: dict) -> list[OperatorItem]:
                 published_at=date,
             )
         )
-    return _latest(out, source.limit)
+    return _latest(out, source.limit, source.max_age_days)
 
 
-def _latest(items: list[OperatorItem], limit: int) -> list[OperatorItem]:
+def _latest(items: list[OperatorItem], limit: int, max_age_days: int = 90) -> list[OperatorItem]:
+    cutoff = datetime.now(UTC) - timedelta(days=max_age_days) if max_age_days > 0 else None
+    if cutoff is not None:
+        items = [it for it in items if it.published_at is None or it.published_at >= cutoff]
     items.sort(key=lambda it: it.published_at or datetime.min.replace(tzinfo=UTC), reverse=True)
     seen: set[str] = set()
     out: list[OperatorItem] = []
@@ -119,7 +134,8 @@ def _parse_rss(source: OperatorSource, xml_text: str) -> list[OperatorItem]:
     root = ET.fromstring(xml_text)
     out: list[OperatorItem] = []
     for entry in root.findall(".//{*}item"):
-        title = (entry.findtext("{*}title") or "").strip()
+        # 部分源（如中国电信香港）标题 CDATA 末尾带多余 ">"
+        title = re.sub(r"[\s>]+$", "", (entry.findtext("{*}title") or "").strip())
         link = (entry.findtext("{*}link") or "").strip()
         if not title or not link:
             continue
@@ -133,7 +149,7 @@ def _parse_rss(source: OperatorSource, xml_text: str) -> list[OperatorItem]:
                 published_at=_parse_date(entry.findtext("{*}date") or entry.findtext("{*}pubDate")),
             )
         )
-    return _latest(out, source.limit)
+    return _latest(out, source.limit, source.max_age_days)
 
 
 UNICOM_ENTRY_RE = re.compile(
@@ -164,7 +180,7 @@ def _parse_ssr(source: OperatorSource, text: str) -> list[OperatorItem]:
                 published_at=published,
             )
         )
-    return _latest(out, source.limit)
+    return _latest(out, source.limit, source.max_age_days)
 
 
 class _LinkCollector(HTMLParser):
@@ -173,21 +189,23 @@ class _LinkCollector(HTMLParser):
         self._pattern = pattern
         self._href = ""
         self._text: list[str] = []
+        self._label = ""
         self.links: list[tuple[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag != "a":
-            return
-        attrs_d = {k: v or "" for k, v in attrs}
-        href = attrs_d.get("href", "").strip()
-        if href.startswith(("http", "/", "#", "javascript")) is False or href in ("", "#"):
-            return
-        if href.startswith("javascript"):
-            return
-        if self._pattern and not self._pattern.search(href):
-            return
-        self._href = href
-        self._text = []
+        attrs_d = {k: (v or "").strip() for k, v in attrs}
+        if tag == "a":
+            href = attrs_d.get("href", "")
+            if not href.startswith(("http", "/", "#")) or href in ("", "#"):
+                return
+            if self._pattern and not self._pattern.search(href):
+                return
+            self._href = href
+            self._text = []
+            # 图标卡片类链接没有可见文本，回退 aria-label / title；<img alt> 见下
+            self._label = attrs_d.get("aria-label") or attrs_d.get("title") or ""
+        elif tag == "img" and self._href and not self._label:
+            self._label = attrs_d.get("alt", "")
 
     def handle_data(self, data: str) -> None:
         if self._href:
@@ -195,11 +213,12 @@ class _LinkCollector(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "a" and self._href:
-            title = re.sub(r"\s+", " ", "".join(self._text)).strip()
+            title = re.sub(r"\s+", " ", "".join(self._text)).strip() or self._label
             if title:
                 self.links.append((self._href, title))
             self._href = ""
             self._text = []
+            self._label = ""
 
 
 def _parse_html(source: OperatorSource, text: str) -> list[OperatorItem]:
@@ -224,7 +243,7 @@ def _parse_html(source: OperatorSource, text: str) -> list[OperatorItem]:
                 published_at=published,
             )
         )
-    return _latest(out, source.limit)
+    return _latest(out, source.limit, source.max_age_days)
 
 
 async def _fetch_source(

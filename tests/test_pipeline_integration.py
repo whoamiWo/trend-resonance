@@ -44,11 +44,12 @@ async def test_community_discovered_repo_enters_resonance(tmp_path):
         if "10086.cn" in url:
             return httpx.Response(200, json={"cData": {"list": [
                 {"mainTitle": "中国移动发布算力网络进展", "detail_href": "/aboutus/news/detail_1.html",
-                 "publishTime": "2026-12-30", "source": "人民邮电报"}]}})
+                 "publishTime": datetime.now(UTC).date().isoformat(), "source": "人民邮电报"}]}})
         if "chinaunicom.com.cn" in url:
+            ts_ms = int(datetime.now(UTC).timestamp() * 1000)
             return httpx.Response(200, text=(
                 'articleList:[{articleId:"777e6de8-7f33-4180-8471-c8cd850aac71",'
-                'title:"中国联通2026年绿色发展报告发布",onlineTime:1798686058944}]'
+                f'title:"中国联通2026年绿色发展报告发布",onlineTime:{ts_ms}}}]'
             ))
         if "c114.com.cn" in url or "chinatelecom-h.com" in url:
             xml = ('<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel>'
@@ -57,7 +58,12 @@ async def test_community_discovered_repo_enters_resonance(tmp_path):
                    "<pubDate>Tue, 30 Dec 2026 08:00:00 +0800</pubDate></item></channel></rss>")
             return httpx.Response(200, content=xml.encode("utf-8"))
         if "cbn.cn" in url:
-            return httpx.Response(200, text='<a href="/art/2026/1/22/art_268_48345.html">中国广电工作会议</a>')
+            today = datetime.now(UTC)
+            return httpx.Response(
+                200,
+                text=f'<a href="/art/{today.year}/{today.month}/{today.day}/art_268_48345.html">'
+                "中国广电工作会议</a>",
+            )
         if "group.ntt" in url:
             return httpx.Response(200, text=(
                 '<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
@@ -91,7 +97,7 @@ async def test_community_discovered_repo_enters_resonance(tmp_path):
     assert "## 运营商动态（国内四大 + 国际）" in md_text
     assert "[中国移动发布算力网络进展](https://www.10086.cn/aboutus/news/detail_1.html)" in md_text
     assert "column01?id=777e6de8-7f33-4180-8471-c8cd850aac71" in md_text
-    assert "[中国广电工作会议](https://www.cbn.cn/art/2026/1/22/art_268_48345.html)" in md_text
+    assert "[中国广电工作会议](https://www.cbn.cn/art/" in md_text
     assert "operator:china-mobile: OK" in md_text
     payload_ops = payload["operators"]
     assert payload_ops["health"] and all(h["ok"] for h in payload_ops["health"])

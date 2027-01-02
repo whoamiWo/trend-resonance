@@ -38,6 +38,17 @@ def test_build_site_generates_index_and_rss(tmp_path):
     assert "<h3>a/b</h3>" in (tmp_path / "site" / "reports" / "2027-01-01.html").read_text(encoding="utf-8")
 
 
+def test_build_site_rss_uses_absolute_links_by_default(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "2027-01-01.md").write_text("# 日报\n", encoding="utf-8")
+    _, rss = build_site(reports, tmp_path / "site")
+    body = rss.read_text(encoding="utf-8")
+    assert "https://whoamiwo.github.io/trend-resonance/reports/2027-01-01.html" in body
+    assert "<link>reports/" not in body
+    assert "<link>https://whoamiwo.github.io/trend-resonance</link>" in body
+
+
 def test_md_to_html_escapes_and_rejects_js_links():
     out = md_to_html("# 标题\n\n[点我](javascript:alert(1)) 与 <script>x</script>\n\n- 项目 **加粗** `code`")
     assert "<h1>标题</h1>" in out
