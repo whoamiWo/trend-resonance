@@ -38,6 +38,54 @@ def test_build_site_generates_index_and_rss(tmp_path):
     assert "<h3>a/b</h3>" in (tmp_path / "site" / "reports" / "2027-01-01.html").read_text(encoding="utf-8")
 
 
+def test_build_site_generates_weekly_digest(tmp_path):
+    import json
+
+    from radar.output.site import _weekly_key
+
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    op_item = {
+        "operator": "中国移动", "region": "cn", "source_name": "china-mobile",
+        "title": "移动动态", "url": "https://www.10086.cn/d1.html",
+        "published_at": "2026-12-30T00:00:00+00:00",
+    }
+    day1 = {
+        "resonance": [
+            {"repo": "a/b", "repo_url": "https://github.com/a/b", "sources": ["github", "hackernews"],
+             "delta_30d": 100, "score": 0.5},
+        ],
+        "github_only": [],
+        "operators": {"items": [op_item]},
+    }
+    day2 = {
+        "resonance": [],
+        "github_only": [
+            {"repo": "a/b", "repo_url": "https://github.com/a/b", "sources": ["github"],
+             "delta_30d": 250, "score": 0.4},
+            {"repo": "c/d", "repo_url": "https://github.com/c/d", "sources": ["github"],
+             "delta_30d": 80, "score": 0.3},
+        ],
+        "operators": {"items": [op_item]},
+    }
+    for day, payload in (("2027-01-01", day1), ("2027-01-02", day2)):
+        (reports / f"{day}.md").write_text(f"# 日报 {day}\n", encoding="utf-8")
+        (reports / f"{day}.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    index, _ = build_site(reports, tmp_path / "site")
+    key = _weekly_key("2027-01-01")
+    assert key == _weekly_key("2027-01-02")  # 同一 ISO 周
+    weekly = tmp_path / "site" / "weekly" / f"{key}.html"
+    assert weekly.exists()
+    body = weekly.read_text(encoding="utf-8")
+    assert "a/b" in body and "上榜 2 天" in body and "+250" in body
+    assert body.count("移动动态") == 1  # 跨日去重
+    assert "../reports/2027-01-01.html" in body
+    assert "../index.html" in body  # 周报页位于 weekly/ 子目录，相对链接需带前缀
+    index_body = index.read_text(encoding="utf-8")
+    assert "周精选" in index_body and f"weekly/{key}.html" in index_body
+
+
 def test_build_site_rss_uses_absolute_links_by_default(tmp_path):
     reports = tmp_path / "reports"
     reports.mkdir()

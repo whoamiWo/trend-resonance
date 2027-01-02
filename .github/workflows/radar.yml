@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-radar
@@ -79,3 +80,17 @@ jobs:
           git add "data/reports/${DAY}-STALLED.md"
           git commit -m "chore(radar): stall notice ${DAY} [skip ci]" || true
           git push || true
+
+      - name: Open failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DAY=$(date -u +%F)
+          TITLE="日报停更 ${DAY}"
+          if gh issue list --state open --json title --jq '.[].title' | grep -Fxq "$TITLE"; then
+            echo "已存在未关闭的停更 issue，跳过"
+            exit 0
+          fi
+          gh issue create --title "$TITLE" \
+            --body "自动日报流程失败，详见 Actions 日志：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}。修复后请手动关闭本 issue。"

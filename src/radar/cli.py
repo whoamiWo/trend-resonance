@@ -10,12 +10,14 @@ from radar.core.summary import LLMConfig
 from radar.output.samples import build_samples, load_latest_probe
 from radar.output.site import build_site
 from radar.pipeline import report_from_probe, run_once
-from radar.probe import ROOT, render_health, run_probe, save_probe
+from radar.probe import ROOT, load_config, render_health, run_probe, save_probe
+from radar.sources import operators
+from radar.sources.base import SourceConfig
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="radar", description="带证据链的中文开源日报")
-    parser.add_argument("command", choices=["run", "probe", "samples", "site"])
+    parser.add_argument("command", choices=["run", "probe", "samples", "site", "operators"])
     parser.add_argument("--repo-slug", default="", help="GitHub Pages 域名前缀，用于 RSS 绝对链接")
     parser.add_argument("--token", default=os.getenv("GITHUB_TOKEN", ""), help="GitHub PAT（可选，提升配额）")
     parser.add_argument("--days", type=int, default=30, help="增速窗口天数")
@@ -59,6 +61,21 @@ def main(argv: list[str] | None = None) -> int:
         index, rss = build_site(repo_slug=args.repo_slug)
         print(f"静态首页：{index}\nRSS：{rss}")
         return 0
+
+    if args.command == "operators":
+        async def _probe() -> tuple[list, list[dict]]:
+            async with operators.make_client() as client:
+                return await operators.fetch_all(client, load_config().get("operators", []), SourceConfig())
+
+        op_items, op_health = asyncio.run(_probe())
+        for h in op_health:
+            print(
+                f"{h['source']}: {'OK' if h['ok'] else 'FAIL'} · {h['items']} 条 · {h['elapsed_s']}s"
+                + (f" · {h['error'][:100]}" if h["error"] else "")
+            )
+        ok_count = sum(1 for h in op_health if h["ok"])
+        print(f"运营商源：{ok_count}/{len(op_health)} 可用，共 {len(op_items)} 条")
+        return 0 if ok_count == len(op_health) else 1
 
     result = load_latest_probe()
     if result is None:
